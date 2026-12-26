@@ -1,23 +1,16 @@
-name: Bug report
-description: Something in the agent, its installer or an update does not work as documented.
+name: Problem report
+description: Something in the CBSCode app for Windows, its installer, or an update doesn't work as the documentation says.
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Do not post secrets, tokens, enrollment codes or private host names. Security problems go to security@cbscode.com, never here.
-  - type: input
-    id: version
-    attributes:
-      label: Agent version
-      description: The output of `cbscode-agent --version`, or the release you tried to install.
-    validations:
-      required: true
+        Issues are public. Don't post keys, tokens, passwords, one-time keys, or private host names. Security issues go to security@cbscode.com, never here.
   - type: input
     id: system
     attributes:
-      label: Operating system and processor
-      description: For example "Ubuntu 24.04, x86_64", and whether you use systemd or Docker mode.
+      label: Your computer
+      description: 'Your Windows version and processor, for example "Windows 11 24H2, x64".'
     validations:
       required: true
   - type: textarea
@@ -28,8 +21,12 @@ body:
     validations:
       required: true
   - type: textarea
-    id: doctor
+    id: said
     attributes:
-      label: Doctor output and log
-      description: "`cbscode-agent doctor --json` and the end of `cbscode-agent logs`. Both are masked, but read them before you paste."
-      render: text
+      label: What the app says
+      description: 'Copy the text in the CBSCode window, and any message it showed.'
+  - type: input
+    id: date
+    attributes:
+      label: When you installed the app
+      description: The date is enough. It tells us which version you have.

@@ -1,145 +1,76 @@
 <div align="center">
 
-# CBSCode agent for Windows
+# CBSCode for Windows
 
-**In development.** Not available yet.
+**Run your AI coding lanes on your own Windows PC.**
 
-[Website](https://cbscode.com) · [Documentation](https://cbscode.com/docs/) · [Linux agent](https://github.com/cbs-code/cbscode-agent) · [Release notes](https://cbscode.com/changelog/)
+[Website](https://cbscode.com) · [Documentation](https://cbscode.com/docs/) · [Release notes](https://cbscode.com/changelog/) · [Security & data](https://cbscode.com/security/) · [Report a problem](https://github.com/cbs-code/cbscode-agent-windows/issues/new/choose)
 
 </div>
 
-> [!IMPORTANT]
-> **There is no Windows agent to install yet, and no release date.** This repository is where the agent for Windows will be
-> published. It holds this README and the folder layout; the code arrives with its first open-source release. Today
-> CBSCode's agent runs on **Linux** only (with systemd, or in Docker): see
-> [cbscode-agent](https://github.com/cbs-code/cbscode-agent).
+CBSCode gives you AI coding agents, called **lanes**, that work on your real repositories. You tell them what you need, follow their work, and approve the risky steps in one web panel. On Windows, CBSCode is an app beside the clock. It sets up a small Linux machine of its own, and your lanes work inside it. You don't need to know Linux.
 
-## Contents
+This page is for downloads, help, and reports. It doesn't hold the app's source code: CBSCode is proprietary software ([license](#license)).
 
-1. [What CBSCode is](#what-cbscode-is)
-2. [Status](#status)
-3. [What the Windows agent will do](#what-the-windows-agent-will-do)
-4. [What it shares with the Linux agent](#what-it-shares-with-the-linux-agent)
-5. [What is still open](#what-is-still-open)
-6. [Installing](#installing)
-7. [Until then](#until-then)
-8. [Following progress](#following-progress)
-9. [Contributing and security](#contributing-and-security)
-10. [License](#license)
+**On another system?** [CBSCode for Mac](https://github.com/cbs-code/cbscode-agent-macos) · [The CBSCode agent for Linux](https://github.com/cbs-code/cbscode-agent)
 
-## What CBSCode is
+## What you need
 
-CBSCode is a team of AI coding agents, called **lanes**, that work on your real repositories. Each lane has a role,
-repositories, a chat, a model and a budget. A **Chief lane** plans your projects with you, hands tasks to the other
-lanes and brings decisions to you. The lanes run on **your own machine**, next to your code and your secrets, inside
-an engine the CBSCode agent starts; you give tasks, follow progress and approve the risky steps from one web panel at
-[cbscode.com](https://cbscode.com). The full description, with screenshots, is in the
-[Linux agent's README](https://github.com/cbs-code/cbscode-agent#readme).
+- A 64-bit PC with Windows 11, or Windows 10 version 22H2, and virtualization turned on in the firmware
+- 8 GB of memory (16 GB is better) and 20 GB of free disk space
+- A CBSCode organization. If you don't have one, start at [cbscode.com](https://cbscode.com)
 
-## Status
+We've tested the app on Windows Server 2025. We haven't run it on Windows 11 or Windows 10 ourselves, so if something doesn't work there, please [tell us](https://github.com/cbs-code/cbscode-agent-windows/issues/new/choose).
 
-| | |
-|---|---|
-| Agent for Windows | **in development**, not released |
-| Source code in this repository | not yet; arrives with the first open-source release |
-| Release date | none announced |
-| Supported platforms today | Linux with systemd on x86_64 (agent and lanes), Linux on aarch64 (agent only, no lanes yet), Docker on x86_64 |
+## Install
 
-CBSCode's documentation lists Windows as **not supported** today. This page will change when that changes.
+1. In the panel, open **Settings › Machines** and select **Add a machine**. Choose **Windows PC**.
+2. Open **PowerShell** from the Start menu, paste this line, and press Enter. You don't need to run it as an administrator.
 
-## What the Windows agent will do
+   ```powershell
+   irm https://get.cbscode.com/install.ps1 | iex
+   ```
 
-The same job as the Linux agent, on a Windows workstation or server, so that a Windows computer can be a CBSCode machine of its own:
+   The script checks the download against the release's signature before it installs anything.
+3. The CBSCode window opens. If it says that Windows Subsystem for Linux (WSL) is off, press **Turn on WSL…**. Windows asks for permission once and then has to restart. After you sign in again, CBSCode opens by itself and continues.
+4. CBSCode sets up its Linux machine. This takes 5 to 15 minutes the first time.
+5. When the window says *Not connected yet*, select **Show my key** in the panel. Then press **Connect to CBSCode…** and paste the key. The key works once, for 15 minutes.
 
-- **enroll** the computer in your organization with a one-time enrollment token, and keep an **outbound**,
-  mutually authenticated connection to CBSCode (no inbound port);
-- keep the machine's **vault**, so secrets typed into the panel are sealed in your browser to this computer's key and
-  CBSCode cannot read them;
-- **decide every tool call of a lane on the computer itself**, with the same tiers, presets and passkey-signed
-  approvals, and honour the computer owner's own policy file;
-- run the lanes' engines, with keys and tokens added by the agent's proxies on the way out instead of being handed to
-  the lanes;
-- **mask** content before it leaves the computer;
-- install only **signed releases**, verified before anything is put in place, with an automatic rollback when an update
-  fails its health check.
+## What lanes can reach on your PC
 
-How each of these will work on Windows (where the engine runs, how lanes are fenced in, how the network is limited) is
-part of the work and will be documented here before the first release. Nothing in this list is available today.
+- **Your files:** only the folders you share, and only for the lanes you choose. To share one, choose **Share a folder…** in the app's menu. Lanes work on the files themselves, not on a copy, so share a folder that's in Git or that you have a backup of.
+- **Your PC itself:** nothing else. Lanes can't connect to it or to programs that listen only on it. They use Linux programs, so they can't run Visual Studio.
+- **Other computers in your network:** only after you approve each one.
+- **The internet:** yes.
 
-## What it shares with the Linux agent
+## What leaves your PC
 
-Whatever the Windows agent does, it does under the same rules as the Linux agent, because the parts that decide those
-rules are shared with it and with CBSCode's control plane:
+Lane chat leaves your PC in full, including code that appears in it, so that the panel can show it. So do the status and a short summary of larger jobs, and the machine's status. Before anything leaves, the agent masks the values in your vault and known token formats.
 
-| Shared | What it means for you |
-|---|---|
-| The link protocol and enrollment | the same outbound connection, the same one-time tokens |
-| The policy engine | the same tiers (T0 to T4), presets and approval rules |
-| Approver keys and signed approvals | a passkey you pinned works the same way; CBSCode cannot fake a signed approval |
-| Masking | the same rules for what is removed before content leaves the computer, with the same limits |
-| Release signing | the same root key, release keys and signed manifests |
-| The panel | the same web panel and the same organization; a Windows machine will appear beside your Linux machines |
+Your keys and passwords stay in a vault inside the app's Linux machine, and we can't open it. We hold no copy of your repositories unless you keep them in CBSCode Git or on a CBSCode cloud machine. CBSCode is not end-to-end encrypted. The full picture, with the limits of each protection, is on [Security & data](https://cbscode.com/security/).
 
-The Linux agent's README describes each of these in detail:
-[security model](https://github.com/cbs-code/cbscode-agent#6-security-model),
-[data that leaves the machine](https://github.com/cbs-code/cbscode-agent#5-what-data-leaves-your-machine-and-what-never-does).
+## Updates and release notes
 
-## What is still open
+The agent inside the Linux machine updates itself, and it installs only releases signed with our keys. The app itself changes rarely. To update it, run the PowerShell line again. Your Linux machine and its settings stay. What's new is in the [release notes](https://cbscode.com/changelog/).
 
-Said plainly, so you can judge the state of the work:
+## Remove it
 
-- **Where lanes run.** On Linux, lanes run in a Linux container of CBSCode's signed engine image. How the engine runs on
-  Windows is not decided yet.
-- **Isolation.** On Linux, a lane's writes are limited to its own area by the kernel (Landlock) and its network by an
-  nftables firewall applied by root. The Windows equivalents are not decided yet. The Windows agent will not claim a
-  protection before it is built and tested.
-- **Processors and versions.** Which Windows versions and processors will be supported is not decided yet.
+Open the app's menu and choose **Remove CBSCode from this computer…**, or uninstall it in **Settings › Apps**. The app disconnects your PC from CBSCode and deletes its Linux machine with everything in it, so push any work you want to keep first. Your own files stay as they are, and so does WSL.
 
-## Installing
+## Get help and report a problem
 
-Not possible yet. The install method is not final. Whatever it is, it will follow the rules every CBSCode release
-follows today: the release is signed by CBSCode's release keys and checked against its signed manifest before
-anything is installed, its checksums are published in the [release notes](https://cbscode.com/changelog/), and the
-enrollment token is never part of a command line. The exact steps will be documented here and at
-[cbscode.com/docs](https://cbscode.com/docs/) before the first release.
+- **The app says it couldn't start its machine:** check your internet connection. The app tries again by itself.
+- **Turning on WSL doesn't help:** virtualization is probably turned off in the PC's firmware (BIOS or UEFI). It's called *Intel VT-x*, *AMD-V*, or *SVM* there.
+- **You don't see the app:** look beside the clock, behind the **^**, and click the icon.
+- **Something else is wrong:** [open an issue](https://github.com/cbs-code/cbscode-agent-windows/issues/new/choose).
+- **Your account, your organization, or a payment:** write to **support@cbscode.com**.
 
-## Until then
+Issues are public. Never post keys, tokens, passwords, one-time keys, or private host names.
 
-- Run the agent on a **Linux machine** (a server, a virtual machine or a cloud instance with systemd and Docker): see
-  [cbscode-agent](https://github.com/cbs-code/cbscode-agent#8-install).
-- Today, lanes on a Linux machine can reach a Windows server like any other server they have an entry for in the Linux machine's vault, under the same approval rules. A Windows computer cannot be a CBSCode machine itself yet.
+## Report a security issue
 
-## Following progress
-
-- **Watch** this repository (*Watch › Custom › Releases*) to be told when the first release is published. This
-  repository is updated rarely: once per release, not on every change.
-- The [release notes](https://cbscode.com/changelog/) list every agent release, on every platform.
-- Questions and ideas: open an issue here, or a discussion in the
-  [Linux agent's repository](https://github.com/cbs-code/cbscode-agent/discussions).
-- The macOS agent is in development too: [cbscode-agent-macos](https://github.com/cbs-code/cbscode-agent-macos).
-
-## Repository layout
-
-```text
-.
-├── src/          the Windows agent's source (empty until the first release)
-├── packaging/    building and installing a signed release
-├── scripts/      helper scripts
-├── tests/        tests
-├── docs/         documentation
-└── .github/      issue and pull request templates
-```
-
-## Contributing and security
-
-- Contributions: see [CONTRIBUTING.md](CONTRIBUTING.md). Never post secrets or tokens in an issue.
-- Security issues: write to **security@cbscode.com**, never in a public issue. See [SECURITY.md](SECURITY.md).
+Write to **security@cbscode.com**, never in a public issue. [SECURITY.md](SECURITY.md) says what to send.
 
 ## License
 
-SPDX-License-Identifier: Apache-2.0
-
-Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
-
-Copyright 2026 CBSCode. The license does not grant permission to use the CBSCode name or logo (Apache License 2.0,
-section 6).
+© 2026 CBSAlgo Inc. All rights reserved. Use is subject to CBSCode's [Terms of Service](https://cbscode.com/terms/). The app includes third-party software under its own licenses: see [NOTICE](NOTICE).
