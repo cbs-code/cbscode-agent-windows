@@ -24,8 +24,8 @@ We've tested the app on Windows Server 2025. We haven't run it on Windows 11 or 
 
 ## Install
 
-1. In the panel, open **Settings › Machines** and select **Add a machine**. Choose **Windows PC**.
-2. Open **PowerShell** from the Start menu, paste this line, and press Enter. You don't need to run it as an administrator.
+1. In the panel, open **Settings › Machines** and go to **Add your own computer or server**. Choose **Windows**.
+2. Press the Windows key, type **PowerShell**, and press Enter. Paste this line there and press Enter again. You don't need to run PowerShell as an administrator.
 
    ```powershell
    irm https://get.cbscode.com/install.ps1 | iex
@@ -34,7 +34,7 @@ We've tested the app on Windows Server 2025. We haven't run it on Windows 11 or 
    The script checks the download against the release's signature before it installs anything.
 3. The CBSCode window opens. If it says that Windows Subsystem for Linux (WSL) is off, press **Turn on WSL…**. Windows asks for permission once and then has to restart. After you sign in again, CBSCode opens by itself and continues.
 4. CBSCode sets up its Linux machine. This takes 5 to 15 minutes the first time.
-5. When the window says *Not connected yet*, select **Show my key** in the panel. Then press **Connect to CBSCode…** and paste the key. The key works once, for 15 minutes.
+5. When the window says *Not connected yet*, press **Connect to CBSCode…** and paste the key from the panel's page. The key works once, for 15 minutes.
 
 ## What lanes can reach on your PC
 
